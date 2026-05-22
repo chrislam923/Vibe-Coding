@@ -1,0 +1,31 @@
+# Add new renshuu search terms below, one per line.
+# Lines starting with # are ignored. Blank lines are ignored.
+# Already-processed terms (tracked in seen.json) are skipped automatically.
+
+vigor
+ともども
+しばらく
+次なる
+うねうね
+とずれる
+つまぶき
+馬の骨とも知らない奴
+および
+における
+クチャラー
+くっちゃら
+つまみ
+誤魔化
+はしゃぎ
+となく
+やかましい
+なんとなく
+いきなり
+したり
+見上げる
+そこかしこ
+はたと
+やがて
+砕ける
+上澄み
+まったり

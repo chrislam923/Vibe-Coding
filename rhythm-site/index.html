@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rhythm Scores</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Rhythm Scores</h1>
+    <div id="auth-area">
+      <span id="auth-status">checking...</span>
+      <button id="login-btn" hidden>Log in</button>
+      <button id="logout-btn" hidden>Log out</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-game="maimai" role="tab">maimai</button>
+    <button class="tab" data-game="sdvx" role="tab">SDVX</button>
+    <button class="tab" data-game="taiko" role="tab">Taiko</button>
+  </nav>
+
+  <main>
+    <section class="panel active" data-game="maimai">
+      <form class="upload-form" data-game="maimai" hidden>
+        <input name="song_title" placeholder="Song title (optional)" />
+        <select name="difficulty">
+          <option value="">Difficulty (optional)…</option>
+          <option>Basic</option>
+          <option>Advanced</option>
+          <option>Expert</option>
+          <option>Master</option>
+          <option>Re:Master</option>
+          <option>Utage</option>
+        </select>
+        <input name="score" placeholder="Score (optional)" />
+        <input name="grade" placeholder="Grade (optional)" />
+        <input name="played_at" type="date" required />
+        <input name="image" type="file" accept="image/*" required />
+        <button type="submit">Upload</button>
+      </form>
+      <div class="scores" data-game="maimai"></div>
+    </section>
+
+    <section class="panel" data-game="sdvx">
+      <form class="upload-form" data-game="sdvx" hidden>
+        <input name="song_title" placeholder="Song title (optional)" />
+        <select name="difficulty">
+          <option value="">Difficulty (optional)…</option>
+          <option>BSC</option>
+          <option>ADV</option>
+          <option>EXH</option>
+          <option>MXM</option>
+          <option>VER</option>
+        </select>
+        <input name="score" placeholder="Score (optional)" />
+        <input name="grade" placeholder="Grade (optional)" />
+        <input name="played_at" type="date" required />
+        <input name="image" type="file" accept="image/*" required />
+        <button type="submit">Upload</button>
+      </form>
+      <div class="scores" data-game="sdvx"></div>
+    </section>
+
+    <section class="panel" data-game="taiko">
+      <form class="upload-form" data-game="taiko" hidden>
+        <input name="song_title" placeholder="Song title (optional)" />
+        <select name="difficulty">
+          <option value="">Difficulty (optional)…</option>
+          <option>Kantan</option>
+          <option>Futsuu</option>
+          <option>Muzukashii</option>
+          <option>Oni</option>
+          <option>Ura</option>
+        </select>
+        <input name="score" placeholder="Score (optional)" />
+        <input name="grade" placeholder="Grade (optional)" />
+        <input name="played_at" type="date" required />
+        <input name="image" type="file" accept="image/*" required />
+        <button type="submit">Upload</button>
+      </form>
+      <div class="scores" data-game="taiko"></div>
+    </section>
+  </main>
+
+  <dialog id="login-dialog">
+    <form method="dialog" id="login-form">
+      <h2>Log in</h2>
+      <input name="email" type="email" placeholder="email" required />
+      <input name="password" type="password" placeholder="password" required />
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="login-submit" value="submit">Log in</button>
+      </menu>
+      <p id="login-error" class="error"></p>
+    </form>
+  </dialog>
+
+  <dialog id="edit-dialog">
+    <form id="edit-form">
+      <h2>Edit score</h2>
+      <input name="song_title" placeholder="Song title (optional)" />
+      <select name="difficulty" id="edit-difficulty">
+        <option value="">Difficulty (optional)…</option>
+      </select>
+      <input name="score" placeholder="Score (optional)" />
+      <input name="grade" placeholder="Grade (optional)" />
+      <input name="played_at" type="date" required />
+      <menu>
+        <button type="button" id="edit-delete" class="danger">Delete</button>
+        <span style="flex:1"></span>
+        <button type="button" id="edit-cancel">Cancel</button>
+        <button type="submit" id="edit-save">Save</button>
+      </menu>
+      <p id="edit-error" class="error"></p>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
